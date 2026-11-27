@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#28115c">
+  <meta name="description" content="Photobooth digital Mahkota Biz Fun Run 2026">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>Photobooth Mahkota Biz Fun Run 2026</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🏃 <span>MAHKOTA BIZ FUN RUN 2026</span></div>
+    <span id="netStatus" class="net-status">Sedia</span>
+  </header>
+
+  <main>
+    <section id="homeScreen" class="screen active">
+      <div class="hero">
+        <p class="eyebrow">PHOTObooth DIGITAL</p>
+        <h1>Jom abadikan kenangan!</h1>
+        <p>Pilih warna dan bingkai kegemaran anda.</p>
+      </div>
+      <div class="panel">
+        <h2>1. Pilih warna</h2>
+        <div class="choice-row">
+          <button class="choice color-choice selected" data-color="ungu"><span class="swatch purple"></span>Ungu</button>
+          <button class="choice color-choice" data-color="biru"><span class="swatch blue"></span>Biru</button>
+        </div>
+        <h2>2. Pilih bingkai</h2>
+        <div class="choice-row">
+          <button class="choice orientation-choice selected" data-orientation="potret">Potret</button>
+          <button class="choice orientation-choice" data-orientation="landskap">Landskap</button>
+        </div>
+        <div class="frame-preview-wrap">
+          <p class="muted">Pratonton bingkai pilihan</p>
+          <img id="homeFramePreview" alt="Pratonton bingkai">
+        </div>
+        <button id="startButton" class="primary full">Buka kamera</button>
+        <button id="installButton" class="secondary full hidden">Pasang aplikasi</button>
+        <div id="iosInstallTip" class="tip hidden">Pada iPhone: tekan <b>Kongsi</b> di Safari, kemudian pilih <b>Add to Home Screen</b>.</div>
+        <p class="privacy-note">Tiada akaun diperlukan. Gambar hanya dihantar ke folder acara apabila internet tersedia.</p>
+      </div>
+    </section>
+
+    <section id="cameraScreen" class="screen">
+      <div class="screen-heading">
+        <button class="back-button" id="backHome">← Kembali</button>
+        <div><h1>Ambil gambar</h1><p>Pastikan semua orang berada dalam bingkai.</p></div>
+      </div>
+      <div class="camera-layout">
+        <div class="view-wrap" id="viewWrap">
+          <video id="cameraVideo" autoplay playsinline muted></video>
+          <canvas id="liveCanvas"></canvas>
+          <div id="countdown" class="countdown hidden">3</div>
+          <div id="flash" class="flash"></div>
+          <div id="demoLabel" class="demo-label hidden">MOD DEMO</div>
+        </div>
+        <div class="controls">
+          <div class="control-row">
+            <button id="switchCamera" class="secondary">Tukar kamera</button>
+            <label class="secondary file-label">Galeri<input id="galleryInput" type="file" accept="image/*"></label>
+          </div>
+          <label class="zoom-label">Zum gambar <span id="zoomValue">1.0×</span></label>
+          <input id="zoomSlider" type="range" min="0.55" max="2.2" step="0.05" value="1">
+          <p class="muted small">Zum bermula pada saiz yang memenuhi ruang foto. Gerakkan ke kiri untuk lihat keseluruhan gambar.</p>
+          <button id="captureButton" class="primary full">📸 Ambil gambar</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="screen">
+      <div class="screen-heading">
+        <button class="back-button" id="backCamera">← Kembali</button>
+        <div><h1>Gambar anda siap!</h1><p>Simpan kenangan Mahkota Biz Fun Run 2026.</p></div>
+      </div>
+      <div class="result-wrap"><img id="resultImage" alt="Gambar photobooth anda"></div>
+      <div id="saveStatus" class="save-status">Sedia untuk disimpan</div>
+      <div class="result-actions">
+        <button id="saveButton" class="primary">Muat turun</button>
+        <button id="retakeButton" class="secondary">Ambil semula</button>
+      </div>
+      <p id="iphoneSaveTip" class="tip hidden">Pada iPhone: tekan <b>Simpan ke Foto</b>, kemudian pilih <b>Save Image / Simpan Imej</b> dalam menu Kongsi.</p>
+    </section>
+  </main>
+  <footer>Run • Connect • Grow | SK Mahkota Sari</footer>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
